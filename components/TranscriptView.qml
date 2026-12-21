@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -16,7 +17,7 @@ Item {
   property var browser: null
   property int episodeId: 0
   readonly property var service: browser ? browser.service : null
-  readonly property color foreground: browser ? browser.foreground : Color.menu.text
+  readonly property color foreground: browser ? browser.foreground : Commons.Color.menu.text
   readonly property color dim: Qt.darker(foreground, 1.4)
   readonly property string fontFamily: browser ? browser.fontFamily : Style.font.menuFamily
   readonly property bool isCurrent: !!service && !!service.player && service.player.episodeId === episodeId
@@ -274,7 +275,7 @@ Item {
             height: parent.height
             width: Math.round(parent.width * Math.min(1, root.percent / 100))
             radius: height / 2
-            color: Style.selectedStateColor(root.foreground, Color.accent)
+            color: Style.selectedStateColor(root.foreground, Commons.Color.accent)
             Behavior on width { NumberAnimation { duration: 240 } }
           }
         }

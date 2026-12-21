@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.4 — 2026-12-20
+
+- Fetches no longer go through a proxy named in `http_proxy`, `https_proxy` or
+  `all_proxy`. With one set, the private-address checks judged the proxy
+  instead of the host a feed named, so a remote feed's artwork, enclosure,
+  chapters or transcript link could reach a private address through it. Every
+  fetch the daemon makes is now direct and checked.
+- Qt 6.12 (Omarchy 4.5 and later) has a `Color` type of its own that can hide
+  the shell's palette. The plugin now names the palette as `Commons.Color`.
+
 ## 1.1.3 — 2026-11-05
 
 - Feed-controlled URLs are checked at connection time, not only on redirects:

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -52,7 +53,7 @@ BarWidget {
   readonly property bool barProgress: setting("barProgress", false) === true
   readonly property string wheelAction: String(setting("wheelAction", "seek"))
 
-  readonly property color foreground: bar ? bar.barForeground : Color.foreground
+  readonly property color foreground: bar ? bar.barForeground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   // ---- dropdown contract (Bar.findPanelWidget needs opened/open/close) ----

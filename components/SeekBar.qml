@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -19,8 +20,8 @@ Item {
   property var chapters: []
   property int step: 15
   readonly property bool seekable: duration > 0
-  property color foreground: bar ? bar.foreground : Color.foreground
-  property color background: bar ? bar.background : Color.popups.background
+  property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  property color background: bar ? bar.background : Commons.Color.popups.background
   property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   signal seekRequested(real seconds)
@@ -44,7 +45,7 @@ Item {
     opacity: root.seekable ? 1 : 0.45
     fillColor: root.foreground
     knobColor: root.foreground
-    trackColor: Style.selectedFillFor(root.foreground, Color.accent)
+    trackColor: Style.selectedFillFor(root.foreground, Commons.Color.accent)
     tickColor: root.background
     onReleased: function(value) { if (root.seekable) root.seekRequested(value) }
   }

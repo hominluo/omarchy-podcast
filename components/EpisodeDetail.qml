@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -18,7 +19,7 @@ Item {
   signal closeRequested()
 
   readonly property var service: browser ? browser.service : null
-  readonly property color foreground: browser ? browser.foreground : Color.menu.text
+  readonly property color foreground: browser ? browser.foreground : Commons.Color.menu.text
   readonly property color dim: Qt.darker(foreground, 1.4)
   readonly property string fontFamily: browser ? browser.fontFamily : Style.font.menuFamily
   readonly property var record: detail && episode && detail.id === episode.id ? detail : episode

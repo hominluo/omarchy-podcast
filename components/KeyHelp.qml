@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The `?` overlay: two columns of key → action, global first, then whatever
@@ -9,9 +10,9 @@ Item {
 
   property bool opened: false
   property string view: ""
-  property color background: Color.menu.background
-  property color foreground: Color.menu.text
-  property color scrim: Color.menu.scrim
+  property color background: Commons.Color.menu.background
+  property color foreground: Commons.Color.menu.text
+  property color scrim: Commons.Color.menu.scrim
   property var borderSpec: Border.none()
   property string fontFamily: Style.font.menuFamily
   property int cornerRadius: Style.cornerRadius

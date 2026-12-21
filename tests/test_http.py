@@ -1,5 +1,6 @@
 import gzip
 import io
+import os
 import threading
 import unittest
 import urllib.error
@@ -7,6 +8,7 @@ import urllib.request
 import zlib
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest import mock
 
 from engine import http
 
@@ -163,6 +165,78 @@ class FirstHopTest(unittest.TestCase):
         with self.assertRaises(http.FetchError) as caught:
             http.fetch("http://localhost:%d/art.jpg" % self.port, allow_local=False)
         self.assertEqual(caught.exception.kind, "bad-url")
+
+
+class _ProxyHandler(BaseHTTPRequestHandler):
+    """Answers anything it is asked for, the way a forward proxy would, and
+    remembers that it was asked."""
+
+    def _answer(self):
+        self.server.seen.append((self.command, self.path))
+        self.send_response(200)
+        self.send_header("Content-Length", "7")
+        self.end_headers()
+        self.wfile.write(b"proxied")
+
+    do_GET = do_HEAD = do_CONNECT = _answer
+
+    def log_message(self, *args):
+        pass
+
+
+class EnvironmentProxyTest(unittest.TestCase):
+    """With http_proxy and friends set, urllib would connect to the proxy and
+    the destination checks would judge the proxy's address, not the host a
+    feed named. No fetch may go through it."""
+
+    def setUp(self):
+        self.proxy = ThreadingHTTPServer(("127.0.0.1", 0), _ProxyHandler)
+        self.proxy.seen = []
+        self.origin = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
+        for server in (self.proxy, self.origin):
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            self.addCleanup(thread.join, 5)
+            self.addCleanup(server.server_close)
+            self.addCleanup(server.shutdown)
+        address = "http://127.0.0.1:%d" % self.proxy.server_address[1]
+        names = ("http_proxy", "https_proxy", "all_proxy")
+        env = {key: address for name in names for key in (name, name.upper())}
+        env.update({"no_proxy": "", "NO_PROXY": ""})
+        patch = mock.patch.dict(os.environ, env)
+        patch.start()
+        self.addCleanup(patch.stop)
+        # The setup itself is real: stock urllib does pick the proxy up.
+        self.assertEqual(urllib.request.getproxies().get("http"), address)
+
+    def _resolves_to(self, address):
+        def lookup(host, port, *args, **kwargs):
+            return [(2, 1, 6, "", (address, port or 0))]
+        return mock.patch.object(http.socket, "getaddrinfo", lookup)
+
+    def test_a_name_resolving_to_a_private_address_is_refused(self):
+        for scheme in ("http", "https"):
+            for address in ("127.0.0.1", "192.168.1.1", "169.254.169.254"):
+                url = "%s://feed-controlled.example/art.jpg" % scheme
+                for call in (http.fetch, http.open_stream, http.probe_headers):
+                    with self.subTest(url=url, address=address, call=call.__name__), \
+                            self._resolves_to(address), \
+                            self.assertRaises(http.FetchError) as caught:
+                        call(url, allow_local=False)
+                    self.assertEqual(caught.exception.kind, "bad-url")
+        self.assertEqual(self.proxy.seen, [])
+
+    def test_allowed_fetches_connect_directly(self):
+        url = "http://127.0.0.1:%d/feed" % self.origin.server_address[1]
+        self.assertEqual(http.fetch(url).body, b"ok")
+        with http.open_stream(url) as response:
+            self.assertEqual(response.read(), b"ok")
+        self.assertEqual(self.proxy.seen, [])
+
+    def test_no_opener_carries_a_proxy_handler(self):
+        for opener in (http._opener(), http._build_opener(http._NoRedirect())):
+            for handler in opener.handlers:
+                self.assertFalse(getattr(handler, "proxies", None))
 
 
 class _RaisingOpener:

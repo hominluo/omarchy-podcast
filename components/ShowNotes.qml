@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 
 // Show notes as rich text. The daemon already reduced the HTML to a safe
 // subset; Model.sanitizeShowNotes runs once more here because this is the
@@ -10,7 +11,7 @@ Flickable {
   id: root
 
   property string html: ""
-  property color foreground: Color.menu.text
+  property color foreground: Commons.Color.menu.text
   property string fontFamily: Style.font.menuFamily
   property real fontSize: Style.font.body
   property int maxChars: 40000
@@ -28,7 +29,7 @@ Flickable {
     text = text.replace(/href\s*=\s*("|')\s*javascript:[^"']*\1/gi, 'href="#"')
     // Qt's rich text paints links with its own palette blue regardless of
     // linkColor; the theme's accent goes on the anchor itself.
-    text = text.replace(/<a\s+href=/gi, '<a style="color:' + String(Color.accent) + '" href=')
+    text = text.replace(/<a\s+href=/gi, '<a style="color:' + String(Commons.Color.accent) + '" href=')
     return text
   }
 
@@ -57,7 +58,7 @@ Flickable {
     textFormat: Text.RichText
     text: root.safeHtml !== "" ? root.safeHtml : "<p>No show notes.</p>"
     color: root.foreground
-    linkColor: Color.accent
+    linkColor: Commons.Color.accent
     font.family: root.fontFamily
     font.pixelSize: root.fontSize
     wrapMode: Text.WordWrap

@@ -306,7 +306,11 @@ charts; `api.podcastindex.org` only if you add a key;
 `huggingface.co` once per model when you first transcribe; and the sync server
 you configure. Nothing is sent anywhere otherwise. Only `http(s)` is ever
 fetched, an `https` link is never followed down to plain `http`, and every
-response is read under a size cap.
+response is read under a size cap. The daemon's own fetches connect directly:
+proxy settings in the environment are ignored, because the check that keeps a
+remote feed's links off your private network has to see the real destination.
+Streaming an episode you press play on is `mpv`'s own connection, and that
+check does not cover it.
 
 What it runs: `mpv` (with `mpv-mpris`), `ffmpeg`, `whisper-cli`,
 `omarchy-notification-send` and `omarchy-launch-browser`. Every command is an

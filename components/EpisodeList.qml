@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // A keyboard-driven list of EpisodeRow. Owns one cursor; the view that hosts
@@ -24,7 +25,7 @@ Item {
   signal reachedEnd()
 
   readonly property var current: cursorIndex >= 0 && cursorIndex < items.length ? items[cursorIndex] : null
-  readonly property color foreground: browser ? browser.foreground : Color.menu.text
+  readonly property color foreground: browser ? browser.foreground : Commons.Color.menu.text
   readonly property string fontFamily: browser ? browser.fontFamily : Style.font.menuFamily
 
   function moveCursor(delta) {

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Widgets
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Square cover art with a glyph standing in until the image is ready (or
@@ -16,8 +17,8 @@ Item {
 
   property string source: ""
   property real size: Style.space(64)
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property string glyph: "󰦔"
   property real glyphSize: Math.max(Style.font.title, Math.round(size * 0.42))
   property real radius: Style.cornerRadius > 0 ? Math.min(Style.spacing.md, Style.cornerRadius) : 0

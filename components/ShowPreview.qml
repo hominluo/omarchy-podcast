@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -23,7 +24,7 @@ Item {
   signal openRequested(int podcastId)
 
   readonly property var service: browser ? browser.service : null
-  readonly property color foreground: browser ? browser.foreground : Color.menu.text
+  readonly property color foreground: browser ? browser.foreground : Commons.Color.menu.text
   readonly property color dim: Qt.darker(foreground, 1.4)
   readonly property string fontFamily: browser ? browser.fontFamily : Style.font.menuFamily
   readonly property var podcast: preview && preview.podcast ? preview.podcast : null
@@ -238,7 +239,7 @@ Item {
       visible: text !== ""
       textFormat: Text.PlainText
       text: root.error !== "" ? root.error : (root.loading ? (root.podcast ? "Subscribing…" : "Reading the feed…") : "")
-      color: root.error !== "" ? (root.browser ? root.browser.urgent : Color.urgent) : root.dim
+      color: root.error !== "" ? (root.browser ? root.browser.urgent : Commons.Color.urgent) : root.dim
       font.family: root.fontFamily
       font.pixelSize: Style.font.caption
       wrapMode: Text.WordWrap

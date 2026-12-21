@@ -326,10 +326,22 @@ def check_url(url, allow_local=True):
 NETWORK_ERRORS = (urllib.error.URLError, http.client.HTTPException, socket.timeout, TimeoutError, ConnectionError, OSError)
 
 
+def _build_opener(redirects):
+    """An opener whose connections go straight to the host in the URL.
+
+    build_opener() adds a ProxyHandler that honours http_proxy, https_proxy
+    and all_proxy. Through a proxy the checks above would see the proxy's
+    address, while the proxy resolved and reached the name a feed chose, so
+    the destination policy would not apply. The empty ProxyHandler replaces
+    the default one: every fetch is direct and checked."""
+    return urllib.request.build_opener(
+        urllib.request.ProxyHandler({}), _CheckedHTTPHandler(), _CheckedHTTPSHandler(), redirects)
+
+
 def _opener():
     handler = _Redirects()
     handler.max_redirections = MAX_REDIRECTS
-    return urllib.request.build_opener(_CheckedHTTPHandler(), _CheckedHTTPSHandler(), handler)
+    return _build_opener(handler)
 
 
 def fetch(url, cap=SMALL_CAP, timeout=DEFAULT_TIMEOUT, etag=None, last_modified=None,
@@ -508,7 +520,7 @@ def probe_headers(url, timeout=20, allow_local=True):
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="HEAD")
     request.allow_local = allow_local
     try:
-        opener = urllib.request.build_opener(_CheckedHTTPHandler(), _CheckedHTTPSHandler(), _NoRedirect())
+        opener = _build_opener(_NoRedirect())
         with opener.open(request, timeout=timeout) as response:
             return response.headers
     except urllib.error.HTTPError as error:

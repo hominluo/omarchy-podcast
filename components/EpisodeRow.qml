@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -12,7 +13,7 @@ CursorSurface {
   id: root
 
   property var episode: ({})
-  property color accentColor: Color.accent
+  property color accentColor: Commons.Color.accent
   property string fontFamily: Style.font.family
   property real artworkSize: Style.space(32)
   property bool showPodcast: true

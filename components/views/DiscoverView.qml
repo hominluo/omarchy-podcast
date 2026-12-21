@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import ".."
 import "../../Model.js" as Model
@@ -659,15 +660,15 @@ Item {
                     width: Math.max(Style.space(22), badge.implicitWidth + Style.space(10))
                     height: Style.space(20)
                     radius: Style.cornerRadius > 0 ? height / 2 : 0
-                    color: tile.subscribed ? Color.accent : Color.menu.background
-                    borderSpec: Border.flat(tile.subscribed ? Color.menu.background : Util.alpha(browser.foreground, 0.35), Math.max(1, Style.space(1)))
+                    color: tile.subscribed ? Commons.Color.accent : Commons.Color.menu.background
+                    borderSpec: Border.flat(tile.subscribed ? Commons.Color.menu.background : Util.alpha(browser.foreground, 0.35), Math.max(1, Style.space(1)))
 
                     Text {
                       id: badge
                       anchors.centerIn: parent
                       textFormat: Text.PlainText
                       text: tile.subscribed ? "󰄬" : "#" + modelData.rank
-                      color: tile.subscribed ? Color.menu.background : browser.foreground
+                      color: tile.subscribed ? Commons.Color.menu.background : browser.foreground
                       font.family: browser.fontFamily
                       font.pixelSize: Style.font.caption
                       font.bold: true
@@ -695,7 +696,7 @@ Item {
                   width: parent.width
                   textFormat: Text.PlainText
                   text: tile.subscribed ? "Subscribed" : String(modelData.author || "")
-                  color: tile.subscribed ? Color.accent : browser.dim
+                  color: tile.subscribed ? Commons.Color.accent : browser.dim
                   font.family: browser.fontFamily
                   font.pixelSize: Style.font.caption
                   elide: Text.ElideRight

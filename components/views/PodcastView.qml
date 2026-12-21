@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import ".."
 import "../../Model.js" as Model
@@ -191,7 +192,7 @@ Item {
                 if (root.podcast.lastError) parts.push("feed error: " + root.podcast.lastError)
                 return parts.join("  ·  ")
               }
-              color: root.podcast && root.podcast.lastError ? Color.urgent : browser.dim
+              color: root.podcast && root.podcast.lastError ? Commons.Color.urgent : browser.dim
               font.family: browser.fontFamily
               font.pixelSize: Style.font.bodySmall
               elide: Text.ElideRight

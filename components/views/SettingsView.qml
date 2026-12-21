@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import ".."
 import "../../Model.js" as Model
@@ -242,7 +243,7 @@ Item {
               if (!w.available) return "whisper.cpp is not installed. Run:  omarchy pkg add whisper-cpp ggml-vulkan"
               return "whisper.cpp ready  ·  " + (w.gpu ? "GPU (Vulkan)" : "CPU") + "  ·  model " + w.model + (w.modelPresent ? "" : " (downloads on first use)")
             }
-            color: root.engine && root.engine.whisper && root.engine.whisper.available ? browser.dim : Color.urgent
+            color: root.engine && root.engine.whisper && root.engine.whisper.available ? browser.dim : Commons.Color.urgent
             font.family: browser.fontFamily
             font.pixelSize: Style.font.bodySmall
             wrapMode: Text.WordWrap
@@ -354,7 +355,7 @@ Item {
               if (root.sync.lastError) parts.push("error: " + root.sync.lastError)
               return parts.join("  ·  ")
             }
-            color: root.sync && root.sync.lastError ? Color.urgent : browser.dim
+            color: root.sync && root.sync.lastError ? Commons.Color.urgent : browser.dim
             font.family: browser.fontFamily
             font.pixelSize: Style.font.bodySmall
             wrapMode: Text.WordWrap

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Title line at the top of a browse-window view, with room for controls on
 // the right (search field, buttons) via the default slot.
@@ -8,7 +9,7 @@ Item {
 
   property string title: ""
   property string subtitle: ""
-  property color foreground: Color.menu.text
+  property color foreground: Commons.Color.menu.text
   property string fontFamily: Style.font.menuFamily
   default property alias trailing: trailingRow.children
 
